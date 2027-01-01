@@ -14,7 +14,13 @@ Review default apps and locate Windows settings.
 
 Extract the entire Windows package and check the [setup guide](source/README.md) for prerequisites. This edition works without RayCore. Configure your own paths, accounts and services.
 
-[浏览源码 · Browse source](source/) · [升级日志 · Changelog](source/CHANGELOG.md) · [独立版首发 · OneRay Series](https://app.maxr.work/)
+[浏览源码 · Browse source](source/) · [升级日志 · Changelog](CHANGELOG.md) · [独立版首发 · OneRay Series](https://app.maxr.work/)
+
+## 首发存档 / Launch archive
+
+2027-01-01 22:11:55 UTC+8 · 2.5.4-rc.9 → [v2.5.4](https://github.com/MaxuRay/RayGuard-Assoc/releases/tag/v2.5.4)
+
+[首发源码 / Source at launch](https://github.com/MaxuRay/RayGuard-Assoc/tree/v2.5.4/source) · [校验清单 / Checksums](https://github.com/MaxuRay/RayGuard-Assoc/releases/download/v2.5.4/SHA256SUMS.txt)
 
 ## 权利与署名 / Rights and credits
 
