@@ -1,0 +1,13 @@
+/out/
+/dist/
+/local/
+*.log
+*.user
+*.pdb
+*.rsp
+*.tmp
+*.exe
+*.zip
+*.png
+*.json
+!releases.json

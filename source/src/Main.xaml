@@ -1,0 +1,144 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RayGuard Assoc  ·  默认应用复核" Width="1080" Height="704" MinWidth="940" MinHeight="610"
+        UseLayoutRounding="True" WindowStartupLocation="CenterScreen" Background="#F2F6F7"
+        FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#152F39">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#125E5A"/>
+      <Setter Property="Background" Value="#E3F2EF"/>
+      <Setter Property="Padding" Value="14,9"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".8"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".65"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#006E65"/><Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style x:Key="Muted" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#556D75"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Cell" Background="Transparent" BorderThickness="3,0,0,0" BorderBrush="Transparent" Padding="13,11,8,11">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Cell" Property="Background" Value="#F2F7F8"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Cell" Property="Background" Value="#DFF3EF"/>
+                <Setter TargetName="Cell" Property="BorderBrush" Value="#008579"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Name="Page" Margin="26,22,26,16">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,19">
+      <Button DockPanel.Dock="Right" Name="Refresh" VerticalAlignment="Center" Style="{StaticResource Primary}" Padding="20,11">立即复核</Button>
+      <Button DockPanel.Dock="Right" Name="Releases" VerticalAlignment="Center" Margin="0,0,12,0" Padding="15,11">升级日志</Button>
+      <StackPanel>
+        <TextBlock FontWeight="Bold" FontSize="26">默认应用复核</TextBlock>
+        <TextBlock Name="Summary" Foreground="#48626B" Margin="1,7,0,0"/>
+      </StackPanel>
+    </DockPanel>
+    <DockPanel Grid.Row="1" Margin="0,0,0,14">
+      <Button Name="Add" DockPanel.Dock="Right">添加格式</Button>
+      <TextBox Name="Input" DockPanel.Dock="Right" Width="118" MaxLength="32" Margin="0,0,8,0"
+               VerticalContentAlignment="Center" Padding="9,0" BorderBrush="#C3D2D6" ToolTip="输入扩展名，例如 .webp" AutomationProperties.Name="扩展名"/>
+      <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,9,0" Style="{StaticResource Muted}">扩展名</TextBlock>
+      <CheckBox Name="Pending" VerticalAlignment="Center" VerticalContentAlignment="Center">只看待处理</CheckBox>
+    </DockPanel>
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition Width="318"/></Grid.ColumnDefinitions>
+      <Border Background="White" CornerRadius="12" Padding="0,0,0,9">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" Margin="16,14,25,14" TextElement.Foreground="#59727B" TextElement.FontSize="13">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="106"/></Grid.ColumnDefinitions>
+            <TextBlock>格式</TextBlock><TextBlock Grid.Column="1">当前应用</TextBlock>
+            <TextBlock Grid.Column="2">我的首选</TextBlock><TextBlock Grid.Column="3">复核结果</TextBlock>
+          </Grid>
+          <Border DockPanel.Dock="Top" Background="#E6EDEF" Height="1"/>
+          <Grid>
+            <ListBox Name="Rows" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Visible" AutomationProperties.Name="文件格式">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="106"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Extension}" ToolTip="{Binding Extension}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Current}" ToolTip="{Binding Current}" TextTrimming="CharacterEllipsis" Margin="0,0,9,0"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Wanted}" ToolTip="{Binding Wanted}" TextTrimming="CharacterEllipsis" Margin="0,0,9,0"/>
+                    <TextBlock Grid.Column="3" Text="{Binding State}">
+                      <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                          <Setter Property="Foreground" Value="#60757E"/>
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding Pending}" Value="True"><Setter Property="Foreground" Value="#A24A18"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger>
+                            <DataTrigger Binding="{Binding State}" Value="符合首选"><Setter Property="Foreground" Value="#007368"/></DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#57717B"/>
+          </Grid>
+        </DockPanel>
+      </Border>
+      <Border Grid.Column="2" Background="White" CornerRadius="12" Padding="20,17,12,16">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Name="Panel" Margin="0,0,8,0">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Name="Remove" Padding="7,5" Background="Transparent" Foreground="#606F78" FontSize="13">移除格式</Button>
+              <TextBlock Name="Selected" FontSize="22" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock Name="Detail" TextWrapping="Wrap" LineHeight="20" Margin="0,7,0,6"/>
+            <TextBlock Name="History" Style="{StaticResource Muted}" Margin="0,0,0,9"/>
+            <Border Background="#E4ECED" Height="1"/>
+            <DockPanel Margin="0,9,0,7">
+              <Button DockPanel.Dock="Right" Name="Clear" Background="Transparent" Padding="2,1" FontSize="13">清除首选</Button>
+              <TextBlock FontWeight="SemiBold">首选应用</TextBlock>
+            </DockPanel>
+            <ComboBox Name="Options" Height="34" Padding="6,4" AutomationProperties.Name="首选应用"/>
+            <TextBlock Name="Identifier" Style="{StaticResource Muted}" Margin="0,7,0,10"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Button Name="Save" Padding="5,9">保存首选</Button>
+              <Button Grid.Column="2" Name="Pause" Padding="5,9">暂缓</Button>
+            </Grid>
+            <Button Name="Settings" Style="{StaticResource Primary}" Margin="0,12,0,8" Padding="8,11">
+              <TextBlock Name="SettingsLabel" Text="在 Windows 设置中定位" TextTrimming="CharacterEllipsis"/>
+            </Button>
+            <TextBlock Style="{StaticResource Muted}" LineHeight="20">仅尝试填入扩展名，未定位时请手动搜索。是否更改由你决定，返回后自动复核。</TextBlock>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+    <DockPanel Grid.Row="3" Margin="0,15,0,0">
+      <CheckBox Name="Watch" DockPanel.Dock="Right" VerticalContentAlignment="Center" VerticalAlignment="Center" FontSize="13">本次运行每 2 分钟复核</CheckBox>
+      <TextBlock Name="Status" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+    </DockPanel>
+  </Grid>
+</Window>
